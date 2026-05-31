@@ -685,6 +685,53 @@
         .diary-page { padding: 35px 25px; font-size: 21px; }
         .diary-heading { font-size: 28px; }
     }
+    /* 🍯 Honey Voice Note */
+.voice-note {
+    margin-top: 20px;
+    width: 100%;
+    background: linear-gradient(135deg, #fff9d6, #fffef0);
+    border: 3px dashed #ffd84d;
+    border-radius: 25px;
+    padding: 18px;
+    text-align: center;
+    box-sizing: border-box;
+    box-shadow: 0 8px 20px rgba(216,155,0,0.12);
+    transition: 0.3s ease;
+}
+
+.voice-note:hover {
+    transform: translateY(-2px);
+}
+
+.voice-title {
+    color: #d89b00;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.voice-subtitle {
+    color: #777;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-family: sans-serif;
+}
+
+.voice-btn {
+    background: #ffd84d;
+    border: none;
+    border-radius: 999px;
+    padding: 12px 28px;
+    font-size: 22px;
+    cursor: pointer;
+    font-family: "Dancing Script", cursive;
+    transition: 0.3s ease;
+    box-shadow: 0 5px 15px rgba(216,155,0,0.2);
+}
+
+.voice-btn:hover {
+    transform: scale(1.05);
+    background: #f4c542;
+}
 </style>
 </head>
 
@@ -735,7 +782,7 @@ for(let i=0; i<8; i++) { setTimeout(createHeart, Math.random() * 5000); }
 <div class="hero">
     <h1>Just Us 🪐💛</h1>
     <button class="btn" onclick="openSite()">
-         our world 💛
+        Enter our world 💛
     </button>
 
     <div class="cats-trail">
@@ -903,6 +950,21 @@ for(let i=0; i<8; i++) { setTimeout(createHeart, Math.random() * 5000); }
                     <span style="display: block; font-style: italic; color: #666; font-size: 22px;">Forever yours,</span>
                     <span style="display: block; font-size: 45px; color: #d89b00; padding-top: 5px; padding-left: 15px; transform: rotate(-1.5deg); display: inline-block;">Nick 💛</span>
                 </div>
+                <div class="voice-note">
+                <div class="voice-title">🍯 One More Thing...</div>
+
+                <div class="voice-subtitle">
+                    a little piece of my heart 💛
+                </div>
+
+                <button class="voice-btn" onclick="playVoice()">
+                    🐝 Open My Voice
+                </button>
+
+                <audio id="loveAudio">
+                <source src="goodboy.m4a" type="audio/mp4">
+                </audio>
+            </div>
                 <button class="secret-sticker" onclick="triggerGumSecret()">
                     Press here mi amor 🐾
                 </button>
@@ -992,6 +1054,15 @@ function triggerGumSecret() {
 function closeGumSecret() {
     document.getElementById("gumModal").classList.remove("active");
     clearTimeout(secretTimeout);
+}
+function playVoice() {
+    const audio = document.getElementById("loveAudio");
+
+    audio.currentTime = 0;
+
+    audio.play().catch(error => {
+        alert("Audio couldn't play: " + error);
+    });
 }
 </script>
 
